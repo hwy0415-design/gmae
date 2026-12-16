@@ -1,0 +1,426 @@
+/* ---------------------------------
+   전체 화면
+--------------------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #080914;
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    overflow-x: hidden;
+    touch-action: manipulation;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 8px;
+}
+
+
+/* ---------------------------------
+   상단 제목
+--------------------------------- */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 16px;
+
+    background: #111326;
+    border: 1px solid #302d55;
+
+    border-radius: 10px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #ba75ff;
+}
+
+.game-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    font-size: 13px;
+    color: #c9c6e4;
+}
+
+#soundBtn {
+    background: #292344;
+    border: 1px solid #8c6bd4;
+
+    color: white;
+
+    padding: 7px 12px;
+    border-radius: 6px;
+}
+
+
+/* ---------------------------------
+   게임 화면
+--------------------------------- */
+
+.game-stage {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    margin-top: 10px;
+
+    background: #080914;
+
+    overflow: hidden;
+
+    border: 2px solid #4d397c;
+    border-radius: 10px;
+}
+
+#gameCanvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ---------------------------------
+   모달 화면
+--------------------------------- */
+
+.modal {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(5, 5, 15, 0.82);
+
+    z-index: 10;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-panel {
+    width: min(85%, 430px);
+
+    padding: 28px;
+
+    text-align: center;
+
+    background: #17172b;
+    border: 2px solid #9160da;
+
+    border-radius: 12px;
+
+    box-shadow: 0 0 30px #7442b5;
+}
+
+.modal-panel h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+
+    margin-bottom: 16px;
+
+    color: #d59cff;
+}
+
+.modal-panel p {
+    color: #c6c1d8;
+
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+#modalButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-button {
+    padding: 13px;
+
+    background: #5b38a0;
+    border: 1px solid #b48aff;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.modal-button:active {
+    transform: scale(0.96);
+}
+
+
+/* ---------------------------------
+   체력 및 상태창
+--------------------------------- */
+
+.status-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 10px;
+    padding: 12px 16px;
+
+    background: #121326;
+
+    border: 1px solid #302d55;
+    border-radius: 8px;
+}
+
+.status-item {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+
+    align-items: center;
+    gap: 9px;
+
+    font-size: 12px;
+}
+
+.status-label {
+    font-weight: bold;
+}
+
+.bar {
+    height: 10px;
+
+    background: #29283e;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hp-fill {
+    height: 100%;
+    width: 100%;
+
+    background: #ff526e;
+
+    transition: width 0.2s;
+}
+
+.special-fill {
+    height: 100%;
+    width: 0%;
+
+    background: #b15bff;
+
+    transition: width 0.2s;
+}
+
+.combo-info {
+    min-width: 120px;
+
+    text-align: right;
+}
+
+#comboText {
+    color: #d99aff;
+    font-weight: bold;
+}
+
+#gradeText {
+    margin-top: 4px;
+
+    font-size: 13px;
+    color: #ffdc80;
+}
+
+
+/* ---------------------------------
+   모바일 조작부
+--------------------------------- */
+
+.mobile-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 24px;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.joystick {
+    width: 115px;
+    height: 115px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(100, 90, 150, 0.22);
+
+    border: 2px solid #7662ab;
+
+    border-radius: 50%;
+
+    touch-action: none;
+}
+
+.joystick-knob {
+    width: 45px;
+    height: 45px;
+
+    background: #9b7ad7;
+
+    border: 2px solid #d3baff;
+
+    border-radius: 50%;
+}
+
+
+.action-controls {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.action-controls button {
+    border-radius: 50%;
+
+    color: white;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    touch-action: none;
+}
+
+.attack-button {
+    width: 85px;
+    height: 85px;
+
+    background: #8d35aa;
+
+    border: 3px solid #e28aff;
+}
+
+.dash-button {
+    width: 65px;
+    height: 65px;
+
+    background: #285f9e;
+
+    border: 2px solid #72baff;
+}
+
+.skill-button {
+    width: 58px;
+    height: 58px;
+
+    background: #63349b;
+
+    border: 2px solid #bd8aff;
+}
+
+.action-controls button:active {
+    transform: scale(0.9);
+    filter: brightness(1.4);
+}
+
+
+/* ---------------------------------
+   작은 화면 대응
+--------------------------------- */
+
+@media (max-width: 600px) {
+
+    .game-container {
+        padding: 3px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .game-header {
+        padding: 8px;
+    }
+
+    .game-status {
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .status-panel {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .status-item {
+        gap: 4px;
+        font-size: 9px;
+    }
+
+    .mobile-controls {
+        padding: 12px 8px;
+    }
+
+    .joystick {
+        width: 90px;
+        height: 90px;
+    }
+
+    .joystick-knob {
+        width: 38px;
+        height: 38px;
+    }
+
+    .attack-button {
+        width: 70px;
+        height: 70px;
+        font-size: 10px;
+    }
+
+    .dash-button {
+        width: 53px;
+        height: 53px;
+        font-size: 9px;
+    }
+
+    .skill-button {
+        width: 48px;
+        height: 48px;
+        font-size: 9px;
+    }
+
+}

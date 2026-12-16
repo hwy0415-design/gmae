@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,
+        initial-scale=1.0,
+        maximum-scale=1.0,
+        user-scalable=no"
+    >
+
+    <title>RHYTHM SOUL</title>
+
+    <style>
+        /*__STYLE__*/
+    </style>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <!-- 게임 제목 -->
+        <header class="game-header">
+
+            <div class="logo">
+                RHYTHM <span>SOUL</span>
+            </div>
+
+            <div class="game-status">
+                <div id="roomInfo">ROOM 0</div>
+                <div id="scoreInfo">SCORE 0</div>
+                <button id="soundBtn">SOUND ON</button>
+            </div>
+
+        </header>
+
+
+        <!-- 게임 화면 -->
+        <section class="game-stage">
+
+            <canvas
+                id="gameCanvas"
+                width="960"
+                height="540"
+            ></canvas>
+
+            <!-- 게임 시작 및 보상 화면 -->
+            <div id="modal" class="modal">
+
+                <div class="modal-panel">
+
+                    <h1 id="modalTitle">
+                        RHYTHM SOUL
+                    </h1>
+
+                    <p id="modalDescription">
+                        리듬을 지배하고 던전을 돌파하라.
+                    </p>
+
+                    <div id="modalButtons">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 플레이어 정보 -->
+        <section class="status-panel">
+
+            <div class="status-item">
+
+                <div class="status-label">
+                    HP
+                </div>
+
+                <div class="bar">
+                    <div id="hpFill" class="hp-fill"></div>
+                </div>
+
+                <span id="hpText">100 / 100</span>
+
+            </div>
+
+
+            <div class="status-item">
+
+                <div class="status-label">
+                    SPECIAL
+                </div>
+
+                <div class="bar">
+                    <div id="specialFill" class="special-fill"></div>
+                </div>
+
+                <span id="specialText">0%</span>
+
+            </div>
+
+
+            <div class="combo-info">
+
+                <div id="comboText">
+                    COMBO 0
+                </div>
+
+                <div id="gradeText">
+                    READY
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 모바일 조작부 -->
+        <section class="mobile-controls">
+
+            <!-- 왼쪽 이동 조이스틱 -->
+            <div id="joystick" class="joystick">
+
+                <div id="joystickKnob" class="joystick-knob">
+                </div>
+
+            </div>
+
+
+            <!-- 오른쪽 공격 및 스킬 -->
+            <div class="action-controls">
+
+                <button id="skillButton" class="skill-button">
+                    SKILL
+                </button>
+
+                <button id="dashButton" class="dash-button">
+                    DASH
+                </button>
+
+                <button id="attackButton" class="attack-button">
+                    ATTACK
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        /*__SCRIPT__*/
+    </script>
+
+</body>
+</html>
